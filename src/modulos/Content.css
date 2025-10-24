@@ -1,0 +1,84 @@
+.sidebarFiltros {
+  position: fixed;       
+  top: 80px;             
+  left: 0;
+  width: 270px;
+  background: #f7f7fa;
+  padding: 24px 20px 20px 20px;
+  border-right: 1px solid #e0e0e0;
+  height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #fbbf24;
+  z-index: 1000;      
+}
+
+.sidebarFiltros form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.filtroGrupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filtroGrupo label {
+  font-size: 16px;
+}
+
+.btnLimpiar {
+  margin-top: 10px;
+  background: #e54b4b;
+  color: #fff;
+  border: none;
+  padding: 8px 0;
+  font-size: 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btnLimpiar:hover {
+  background: #c13737;
+}
+
+.cardsFlex {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: 300px;
+  margin-top: 80px;
+  gap: 24px;
+  padding: 32px;
+}
+
+.card {
+  background: #b7b7d1;
+  width: 200px;
+  border-radius: 5ch;
+}
+
+input {
+  color:black;
+  background-color: white;
+}
+
+.select {
+  color:black;
+  background-color: white;
+}
+
+.mainContainer {
+  color: black;
+}
+
+.cardImg {
+  width: 100%;
+  height: 180px;
+  object-fit: cover; 
+  border-radius: 10px;
+  margin-bottom: 0.5em;
+}
