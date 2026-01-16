@@ -86,7 +86,7 @@ export function Content() {
                   
                   <div className="acciones-tarjeta">
                      <button className="boton-reservar" onClick={() => guardarReserva(item)}>
-                        + Reservar
+                        Reservar
                      </button>
                      
                      {(item.link || item.url) && (
