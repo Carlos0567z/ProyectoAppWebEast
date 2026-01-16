@@ -1,84 +1,192 @@
-.sidebarFiltros {
-  position: fixed;       
-  top: 80px;             
-  left: 0;
-  width: 270px;
-  background: #f7f7fa;
-  padding: 24px 20px 20px 20px;
-  border-right: 1px solid #e0e0e0;
-  height: 100vh;
-  box-sizing: border-box;
+.pagina-dividida {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-  color: #fbbf24;
-  z-index: 1000;      
+  min-height: 100vh;
+  background-color: #fdfdfd;
+  padding-top: 70px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.sidebarFiltros form {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
+.panel-filtros {
+  width: 300px; 
+  padding: 20px;
+  background-color: #ffffff;
+  border-right: 1px solid #eee;
+  position: sticky;
+  top: 70px;
+  height: calc(100vh - 70px);
+  overflow-y: auto;
 }
 
-.filtroGrupo {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.caja-filtros h2 {
+  font-size: 1.2rem;
+  color: #ea580c; 
+  margin-top: 0;
 }
 
-.filtroGrupo label {
-  font-size: 16px;
+.bloque-filtro {
+  margin: 20px 0;
 }
 
-.btnLimpiar {
-  margin-top: 10px;
-  background: #e54b4b;
-  color: #fff;
-  border: none;
-  padding: 8px 0;
-  font-size: 16px;
-  border-radius: 4px;
+.bloque-filtro h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: 10px;
+}
+
+.opcion {
+  display: block;
+  margin-bottom: 8px;
   cursor: pointer;
-  transition: background 0.2s;
-}
-.btnLimpiar:hover {
-  background: #c13737;
 }
 
-.cardsFlex {
+.input-ciudad {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: white;
+}
+
+.boton-limpiar {
+  width: 100%;
+  padding: 10px;
+  background-color: #f3f4f6;
+  border: none;
+  border-radius: 8px;
+  color: #555;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.boton-limpiar:hover {
+  background-color: #e5e7eb;
+}
+
+.zona-contenido {
+  flex: 1;
+  padding: 30px;
+  background-color: #fafafa;
+}
+
+.contador {
+  margin-bottom: 20px;
+  color: #666;
+}
+
+.rejilla-tarjetas {
   display: flex;
   flex-wrap: wrap;
-  margin-left: 300px;
-  margin-top: 80px;
-  gap: 24px;
-  padding: 32px;
+  gap: 25px;
 }
 
-.card {
-  background: #b7b7d1;
-  width: 200px;
-  border-radius: 5ch;
+.tarjeta {
+  background: white;
+  width: 260px; 
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  overflow: hidden; 
+  border: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
 }
 
-input {
-  color:black;
-  background-color: white;
-}
-
-.select {
-  color:black;
-  background-color: white;
-}
-
-.mainContainer {
-  color: black;
-}
-
-.cardImg {
+.foto-tarjeta {
   width: 100%;
-  height: 180px;
-  object-fit: cover; 
-  border-radius: 10px;
-  margin-bottom: 0.5em;
+  height: 160px;
+  object-fit: cover;
+}
+
+.info-tarjeta {
+  padding: 15px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.etiqueta-tipo {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #ea580c; 
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.tarjeta h3 {
+  font-size: 1.1rem;
+  margin: 5px 0;
+  color: #333;
+}
+
+.texto-ciudad {
+  font-size: 0.85rem;
+  color: #888;
+  margin: 0;
+}
+
+.texto-direccion {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 5px;
+  margin-bottom: 15px;
+}
+
+.boton-ver {
+  margin-top: auto;
+  text-align: center;
+  background-color: #ea580c;
+  color: white;
+  text-decoration: none;
+  padding: 8px;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.boton-ver:hover {
+  background-color: #c2410c;
+}
+
+.acciones-tarjeta {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.boton-reservar {
+  flex: 1;
+  background-color: #ea580c;
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.boton-reservar:hover {
+  background-color: #c2410c;
+}
+
+.enlace-web {
+  color: #666;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .pagina-dividida {
+    flex-direction: column;
+  }
+  .panel-filtros {
+    width: 100%; 
+    height: auto;
+    position: relative;
+    top: 0;
+  }
+  .tarjeta {
+    width: 100%;
+  }
 }

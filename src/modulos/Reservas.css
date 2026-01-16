@@ -1,0 +1,162 @@
+.contenedor-reservas {
+  max-width: 800px;
+  margin: 80px auto;
+  padding: 20px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.cabecera-reservas {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 15px;
+}
+
+.cabecera-reservas h2 {
+  margin: 0;
+  color: #ea580c;
+  font-size: 1.5rem;
+}
+
+.btn-volver {
+  background-color: transparent;
+  border: 1px solid #ddd;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  color: #666;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 60px;
+}
+
+.btn-volver:hover {
+  background-color: #fff7ed;
+  color: #ea580c;
+  border-color: #ea580c;
+}
+
+.vacio {
+  text-align: center;
+  margin-top: 50px;
+  padding: 40px;
+  background-color: #f9fafb;
+  border-radius: 12px;
+  border: 2px dashed #e5e7eb;
+}
+
+.vacio p {
+  font-size: 1.2rem;
+  color: #4b5563;
+  margin: 5px 0;
+}
+
+.subtexto {
+  font-size: 1rem !important; 
+  color: #9ca3af !important;
+}
+
+.lista-reservas {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.item-reserva {
+  display: flex;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 15px;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+  transition: transform 0.2s;
+}
+
+.item-reserva:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border-color: #ea580c;
+}
+
+.item-reserva img {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.datos {
+  flex-grow: 1;
+}
+
+.datos h3 {
+  margin: 0 0 5px 0;
+  color: #1f2937;
+  font-size: 1.1rem;
+}
+
+.datos p {
+  margin: 0 0 8px 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.badge {
+  background: #fff7ed;
+  color: #ea580c;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-block;
+}
+
+/* Botón Eliminar */
+.btn-eliminar {
+  background: #fee2e2;
+  color: #ef4444;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.btn-eliminar:hover {
+  background: #fecaca;
+}
+
+@media (max-width: 600px) {
+  .cabecera-reservas {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .item-reserva {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .item-reserva img {
+    width: 100%;
+    height: 150px;
+  }
+
+  .btn-eliminar {
+    width: 100%;
+  }
+}

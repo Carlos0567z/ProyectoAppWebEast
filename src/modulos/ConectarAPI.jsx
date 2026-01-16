@@ -1,4 +1,3 @@
-// src/services/apiFetch.js
 import {
   datosAlojamientosZaragoza,
   datosRestaurantesZaragoza,
@@ -7,39 +6,24 @@ import {
 } from "./Data.jsx";
 
 export async function cargarDatos() {
-  let total = [];
-
   try {
-    const res1 = await fetch("https://www.zaragoza.es/sede/servicio/alojamiento.json?rows=200");
-    const data1 = await res1.json();
-    total.push(...datosAlojamientosZaragoza(data1));
-  } catch {
-    console.log("Error al cargar alojamientos de Zaragoza");
-  }
+    const [resZarAloj, resZarRest, resMurAloj, resMurRest] = await Promise.all([
+      fetch("https://www.zaragoza.es/sede/servicio/alojamiento.json?rows=200").then(r => r.json()),
+      fetch("https://www.zaragoza.es/sede/servicio/restaurante.geojson?rows=200").then(r => r.json()),
+      fetch("https://nexo.carm.es/nexo/archivos/recursos/opendata/json/Hoteles.json?rows=200").then(r => r.json()),
+      fetch("https://nexo.carm.es/nexo/archivos/recursos/opendata/json/Restaurantes.json?rows=200").then(r => r.json())
+    ]);
 
-  try {
-    const res2 = await fetch("https://www.zaragoza.es/sede/servicio/restaurante.geojson?rows=200");
-    const data2 = await res2.json();
-    total.push(...datosRestaurantesZaragoza(data2));
-  } catch {
-    console.log("Error al cargar restaurantes de Zaragoza");
-  }
+    let total = [];
+    total.push(...datosAlojamientosZaragoza(resZarAloj));
+    total.push(...datosRestaurantesZaragoza(resZarRest));
+    total.push(...datosAlojamientosMurcia(resMurAloj));
+    total.push(...datosRestaurantesMurcia(resMurRest));
 
-  try {
-    const res3 = await fetch("https://nexo.carm.es/nexo/archivos/recursos/opendata/json/Hoteles.json?rows=200");
-    const data3 = await res3.json();
-    total.push(...datosAlojamientosMurcia(data3));
-  } catch {
-    console.log("Error al cargar alojamientos de Murcia");
-  }
+    return total;
 
-  try {
-    const res4 = await fetch("https://nexo.carm.es/nexo/archivos/recursos/opendata/json/Restaurantes.json?rows=200");
-    const data4 = await res4.json();
-    total.push(...datosRestaurantesMurcia(data4));
-  } catch {
-    console.log("Error al cargar restaurantes de Murcia");
+  } catch (error) {
+    console.error("Algo salió mal cargando los datos:", error);
+    return [];
   }
-
-  return total;
 }

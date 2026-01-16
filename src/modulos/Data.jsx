@@ -1,7 +1,10 @@
 import placeholderImg from './placeholder.png';
 
 function defaultImagen(img) {
-  return img && img.trim() !== "" ? img : placeholderImg;
+  if (img && typeof img === 'string' && img.trim().length > 0) {
+    return img;
+  }
+  return placeholderImg;
 }
 
 export function datosAlojamientosZaragoza(data) {
@@ -57,7 +60,7 @@ export function datosAlojamientosMurcia(data) {
       telefono: aloj["Teléfono"],
       url: aloj["URL Real"],
       cp: aloj["C.P."],
-      img: defaultImagen(aloj["Foto 1"])
+      img: defaultImagen(aloj["Foto 1"]) 
     });
   }
   return lista;

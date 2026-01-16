@@ -4,129 +4,100 @@ import BusquedaControlada from "./BusquedaDinamica.jsx";
 import { cargarDatos } from "./ConectarAPI.jsx";
 
 export function Content() {
-  const [ciudad, setCiudad] = useState("");
-  const [tipo, setTipo] = useState({
-    Restaurante: true,
-    Alojamiento: true,
-  });
-  const [busca, setBusca] = useState("");
   const [lista, setLista] = useState([]);
+  const [cargando, setCargando] = useState(true);
+
+  const [ciudad, setCiudad] = useState("");
+  const [tipo, setTipo] = useState({ Restaurante: true, Alojamiento: true });
+  const [busca, setBusca] = useState("");
 
   useEffect(() => {
-    async function obtenerDatos() {
-      const total = await cargarDatos();
-      setLista(total);
+    async function iniciar() {
+      setCargando(true);
+      const datos = await cargarDatos();
+      setLista(datos);
+      setCargando(false);
     }
-    obtenerDatos();
+    iniciar();
   }, []);  
 
-  const cambiarTipo = (e) => {
-    const valor = e.target.value;
-    setTipo((prevTipo) => ({
-      ...prevTipo,
-      [valor]: !prevTipo[valor],
-    }));
+  const guardarReserva = (item) => {
+    const reservasGuardadas = JSON.parse(localStorage.getItem('misReservas') || '[]');
+    
+    const yaExiste = reservasGuardadas.some(r => r.id === item.id);
+    
+    if (yaExiste) {
+      alert("Este sitio ya lo tienes reservado");
+      return;
+    }
+
+    reservasGuardadas.push(item);
+    
+    localStorage.setItem('misReservas', JSON.stringify(reservasGuardadas));
+    alert("Reserva realizada con exito");
   };
 
-  const cambiarCiudad = (e) => {
-    setCiudad(e.target.value);
-  };
-  const limpiar = () => {
-    setCiudad("");
-    setTipo({ Restaurante: true, Alojamiento: true });
-    setBusca("");
-  };
-
+  const cambiarTipo = (e) => { setTipo({ ...tipo, [e.target.value]: !tipo[e.target.value] }); };
+  const cambiarCiudad = (e) => { setCiudad(e.target.value); };
+  const limpiar = () => { setCiudad(""); setTipo({ Restaurante: true, Alojamiento: true }); setBusca(""); };
   const filtrados = lista.filter((item) => {
-    if (!tipo[item.tipo]) return false;
+    if (tipo[item.tipo] === false) return false;
     if (ciudad !== "" && item.ciudad !== ciudad) return false;
-
-    if (busca.trim() !== "") {
+    if (busca !== "") {
       const texto = busca.toLowerCase();
-      const coincideNombre =
-        item.nombre && item.nombre.toLowerCase().includes(texto);
-      const coincideDireccion =
-        item.direccion && item.direccion.toLowerCase().includes(texto);
-      const coincideCP =
-        item.cp && item.cp.toString().toLowerCase().includes(texto);
-      if (!coincideNombre && !coincideDireccion && !coincideCP) return false;
+      const n = item.nombre ? item.nombre.toLowerCase() : "";
+      const d = item.direccion ? item.direccion.toLowerCase() : "";
+      if (!n.includes(texto) && !d.includes(texto)) return false;
     }
     return true;
   });
 
   return (
-    <div className="mainContainer">
-      <aside className="sidebarFiltros">
-        <form onSubmit={(e) => e.preventDefault()}>
-          <h2>Filtrar</h2>
+    <div className="pagina-dividida">
+      <aside className="panel-filtros">
+        <div className="caja-filtros">
+          <h2>Encuentra tu sitio</h2>
           <BusquedaControlada onBuscar={setBusca} />
-          <div className="filtroGrupo">
-            <label>
-              <input
-                type="checkbox"
-                value="Restaurante"
-                checked={tipo.Restaurante}
-                onChange={cambiarTipo}
-              />
-              Restaurantes
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                value="Alojamiento"
-                checked={tipo.Alojamiento}
-                onChange={cambiarTipo}
-              />
-              Alojamientos
-            </label>
+          <div className="bloque-filtro">
+             <h3>¿Qué buscas?</h3>
+             <label className="opcion"><input type="checkbox" value="Restaurante" checked={tipo.Restaurante} onChange={cambiarTipo}/> Restaurantes</label>
+             <label className="opcion"><input type="checkbox" value="Alojamiento" checked={tipo.Alojamiento} onChange={cambiarTipo}/> Alojamientos</label>
           </div>
-          <div className="filtroGrupo">
-            <label>
-              Ciudad:
-              <select
-                className="select"
-                value={ciudad}
-                onChange={cambiarCiudad}
-              >
-                <option value="">Todas</option>
-                <option value="Zaragoza">Zaragoza</option>
-                <option value="Murcia">Murcia</option>
-              </select>
-            </label>
+          <div className="bloque-filtro">
+            <h3>Ciudad</h3>
+            <select className="input-ciudad" value={ciudad} onChange={cambiarCiudad}>
+              <option value="">Cualquiera</option><option value="Zaragoza">Zaragoza</option><option value="Murcia">Murcia</option>
+            </select>
           </div>
-          <button type="button" className="btnLimpiar" onClick={limpiar}>
-            Limpiar filtros
-          </button>
-        </form>
+          <button className="boton-limpiar" onClick={limpiar}>Borrar filtros</button>
+        </div>
       </aside>
 
-      <main className="listadoPrincipal">
-        <div className="cardsFlex">
-          {filtrados.length > 0 ? (
-            filtrados.map((item) => (
-              <div className="card" key={item.id}>
-                <div className="cardBody">
-                  <img src={item.img} alt={item.nombre} className="cardImg" />
+      <main className="zona-contenido">
+        {cargando ? <p className="texto-carga">Cargando...</p> : (
+          <div className="rejilla-tarjetas">
+            {filtrados.map((item) => (
+              <div className="tarjeta" key={item.id}>
+                <img src={item.img} alt={item.nombre} className="foto-tarjeta" />
+                <div className="info-tarjeta">
+                  <span className="etiqueta-tipo">{item.tipo}</span>
                   <h3>{item.nombre}</h3>
-                  <p>{item.direccion}</p>
-                  <p>{item.cp}</p>
-                  <p>
-                    <strong>{item.tipo}</strong> - {item.ciudad}
-                  </p>
-                  {(item.link || item.url) && (
-                    <a href={item.link || item.url} target="_blank">
-                      Ver más
-                    </a>
-                  )}
-                  <br></br>
-                  <button>+</button>
+                  <p className="texto-ciudad">{item.ciudad}</p>
+                  
+                  <div className="acciones-tarjeta">
+                     <button className="boton-reservar" onClick={() => guardarReserva(item)}>
+                        + Reservar
+                     </button>
+                     
+                     {(item.link || item.url) && (
+                       <a href={item.link || item.url} target="_blank" className="enlace-web">Ver web</a>
+                     )}
+                  </div>
                 </div>
               </div>
-            ))
-          ) : (
-            <p>No se encontraron resultados con los filtros seleccionados.</p>
-          )}
-        </div>
+            ))}
+          </div>
+        )}
       </main>
     </div>
   );
